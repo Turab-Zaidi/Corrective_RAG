@@ -1,0 +1,21 @@
+1. Speed, Size, and Performance
+The MiniLM-L-6-v2 is a "distilled" model, meaning it was trained to mimic a much larger model while being tiny.
+
+Size on Disk: ~80 MB to 90 MB. This is extremely small; it will load into memory almost instantly.
+
+Latency (Speed): * On CPU: Roughly 200ms to 800ms to rerank 30–100 document pairs.
+
+On GPU (T4/Kaggle): Roughly 15ms to 50ms for the same set.
+
+Throughput: It can process roughly 1,800 document pairs per second on a standard V100 GPU.
+
+
+
+Model,Size,Accuracy (NDCG@10),Latency Tradeoff
+MiniLM-L-6-v2 (Current),~90MB,~74.3,Fastest. Best for real-time.
+MiniLM-L-12-v2,~130MB,~74.31 (+0.1%),1.5x Slower. Barely better accuracy.
+BGE-Reranker-v2-M3,~560MB,~78.5 (+4%),3-5x Slower. Best for multilingual/long context.
+BAAI/bge-reranker-large,~1.3GB,~80.2 (+6%),10x Slower. Requires a dedicated GPU.
+
+
+
